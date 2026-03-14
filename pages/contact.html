@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRANAV | Contact</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ── SPACESHIP PRELOADER ── */
+    .ship-body { animation: shipHover 1s ease infinite alternate; }
+    @keyframes shipHover { from{transform:translateY(0)} to{transform:translateY(-8px)} }
+    .engine-flame { animation: flamePulse 0.3s ease infinite alternate; }
+    @keyframes flamePulse { from{opacity:0.5;transform:scaleY(0.8)} to{opacity:1;transform:scaleY(1.2)} }
+    .star { animation: starTwinkle 1s ease infinite alternate; }
+    @keyframes starTwinkle { from{opacity:0.2} to{opacity:1} }
+    .exhaust-trail { animation: trailAnim 0.4s ease infinite alternate; }
+    @keyframes trailAnim { from{opacity:0.1;transform:scaleX(0.5)} to{opacity:0.5;transform:scaleX(1)} }
+
+    /* ── CONTACT LAYOUT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+    @media(max-width:768px){ .contact-grid{grid-template-columns:1fr;} }
+
+    /* ── CONTACT INFO ── */
+    .contact-info-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .contact-info-title span { color: var(--neon-cyan); }
+    .contact-info-text {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(0,245,255,0.12);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .contact-link-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--link-color);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+    .contact-link-card:hover::before { transform: scaleY(1); }
+    .contact-link-card:hover {
+      border-color: var(--link-color);
+      box-shadow: 0 0 20px rgba(0,0,0,0.3), -4px 0 20px rgba(0,245,255,0.06);
+      transform: translateX(6px);
+    }
+    .contact-link-icon {
+      width: 44px; height: 44px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      background: rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .contact-link-info { flex: 1; }
+    .contact-link-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.2rem;
+    }
+    .contact-link-value {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    .contact-link-arrow {
+      font-size: 1rem;
+      color: var(--link-color);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.3s;
+    }
+    .contact-link-card:hover .contact-link-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ── FORM ── */
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--neon-cyan);
+      margin-bottom: 2rem;
+    }
+    .form-group { margin-bottom: 1.4rem; position: relative; }
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid rgba(0,245,255,0.15);
+      border-radius: 3px;
+      padding: 0.85rem 1rem;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      outline: none;
+      caret-color: var(--neon-cyan);
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 1px rgba(0,245,255,0.2), 0 0 20px rgba(0,245,255,0.05);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-textarea { resize: vertical; min-height: 140px; }
+    .form-input:focus + .form-line,
+    .form-textarea:focus + .form-line {
+      transform: scaleX(1);
+    }
+    .form-line {
+      height: 1px;
+      background: var(--neon-cyan);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+      margin-top: -1px;
+    }
+
+    .form-subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .subject-chip {
+      padding: 0.5rem;
+      border: 1px solid rgba(0,245,255,0.15);
+      border-radius: 2px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .subject-chip:hover, .subject-chip.selected {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: rgba(0,245,255,0.06);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid var(--neon-cyan);
+      border-radius: 3px;
+      color: var(--neon-cyan);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn-submit::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--neon-cyan);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .btn-submit:hover::before { transform: scaleX(1); }
+    .btn-submit:hover { color: var(--bg-dark); box-shadow: 0 0 30px rgba(0,245,255,0.3); }
+    .btn-submit span { position: relative; z-index: 1; }
+
+    /* ── SUCCESS MESSAGE ── */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .form-success.show { display: block; animation: fadeUp 0.5s ease; }
+    .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--neon-green);
+      margin-bottom: 0.5rem;
+    }
+    .success-sub { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
+
+    /* ── AVAILABILITY ── */
+    .availability-bar {
+      margin-top: 2rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(0,255,65,0.2);
+      border-radius: 4px;
+    }
+    .avail-title { font-family: var(--font-mono); font-size: 0.7rem; color: var(--neon-green); letter-spacing: 0.15em; margin-bottom: 0.8rem; }
+    .avail-items { display: flex; flex-direction: column; gap: 0.5rem; }
+    .avail-item { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-body); font-size: 0.88rem; color: var(--text-secondary); }
+    .avail-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-green { background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+    .dot-yellow { background: #ffff00; box-shadow: 0 0 6px #ffff00; }
+    .dot-orange { background: var(--neon-orange); box-shadow: 0 0 6px var(--neon-orange); }
+  </style>
+</head>
+<body>
+
+<!-- SPACESHIP PRELOADER -->
+<div id="preloader">
+  <svg class="preloader-svg" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Stars bg -->
+    <circle class="star" cx="20"  cy="20"  r="1.5" fill="#fff" style="animation-delay:0s"/>
+    <circle class="star" cx="50"  cy="40"  r="1"   fill="#fff" style="animation-delay:0.3s"/>
+    <circle class="star" cx="230" cy="30"  r="1.5" fill="#fff" style="animation-delay:0.6s"/>
+    <circle class="star" cx="260" cy="60"  r="1"   fill="#fff" style="animation-delay:0.9s"/>
+    <circle class="star" cx="40"  cy="150" r="1.5" fill="#fff" style="animation-delay:1.2s"/>
+    <circle class="star" cx="240" cy="160" r="1"   fill="#fff" style="animation-delay:0.4s"/>
+    <circle class="star" cx="10"  cy="100" r="1"   fill="#00f5ff" style="animation-delay:0.8s"/>
+    <circle class="star" cx="270" cy="100" r="1.5" fill="#ff0080" style="animation-delay:0.2s"/>
+
+    <!-- Engine exhausts -->
+    <g class="engine-flame" style="transform-origin:130px 175px">
+      <ellipse cx="110" cy="178" rx="8"  ry="18" fill="url(#flame1)" opacity="0.9"/>
+      <ellipse cx="150" cy="178" rx="8"  ry="18" fill="url(#flame2)" opacity="0.9"/>
+      <ellipse cx="130" cy="180" rx="5"  ry="12" fill="#fff" opacity="0.4"/>
+    </g>
+
+    <!-- SHIP -->
+    <g class="ship-body">
+      <!-- Main hull -->
+      <path d="M80,155 L100,80 L130,60 L160,80 L180,155 Z" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+      <!-- Cockpit dome -->
+      <ellipse cx="130" cy="90" rx="22" ry="18" fill="#071528" stroke="#00f5ff" stroke-width="1"/>
+      <ellipse cx="130" cy="88" rx="14" ry="10" fill="#00f5ff" opacity="0.18"/>
+      <!-- Wings -->
+      <path d="M80,155 L40,170 L70,140 Z"  fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+      <path d="M180,155 L220,170 L190,140 Z" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+      <!-- Wing accents -->
+      <line x1="50" y1="165" x2="75" y2="145" stroke="#ff0080" stroke-width="1" opacity="0.7"/>
+      <line x1="205" y1="165" x2="185" y2="148" stroke="#ff0080" stroke-width="1" opacity="0.7"/>
+      <!-- Engines -->
+      <rect x="100" y="152" width="20" height="12" rx="4" fill="#060e1a" stroke="#00f5ff" stroke-width="1.5"/>
+      <rect x="140" y="152" width="20" height="12" rx="4" fill="#060e1a" stroke="#00f5ff" stroke-width="1.5"/>
+      <!-- Hull detail lines -->
+      <line x1="130" y1="108" x2="130" y2="150" stroke="#00f5ff" stroke-width="0.8" opacity="0.4"/>
+      <line x1="108" y1="120" x2="152" y2="120" stroke="#00f5ff" stroke-width="0.8" opacity="0.3"/>
+      <!-- Lights -->
+      <circle cx="80"  cy="155" r="3" fill="#ff0040" opacity="0.9"/>
+      <circle cx="180" cy="155" r="3" fill="#ff0040" opacity="0.9"/>
+      <circle cx="130" cy="62"  r="3" fill="#fff" opacity="0.9"/>
+    </g>
+
+    <!-- Exhaust trails -->
+    <g class="exhaust-trail">
+      <ellipse cx="110" cy="196" rx="8"  ry="4" fill="#00f5ff" opacity="0.3"/>
+      <ellipse cx="150" cy="196" rx="8"  ry="4" fill="#00f5ff" opacity="0.3"/>
+    </g>
+
+    <defs>
+      <radialGradient id="flame1" cx="50%" cy="0%" r="100%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+        <stop offset="40%" stop-color="#00f5ff" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="flame2" cx="50%" cy="0%" r="100%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+        <stop offset="40%" stop-color="#ff6600" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+  <div class="preloader-text">TRANSMITTING SIGNAL</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="scanlines"></div>
+<canvas id="particleCanvas"></canvas>
+
+<nav>
+  <a href="../index.html" class="nav-logo" data-text="GPS.DEV">GPS.DEV</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+  <section style="padding-top:4rem;">
+    <div class="section-header">
+      <span class="section-tag">// ESTABLISH_CONNECTION.SYS</span>
+      <h1 class="section-title">GET IN <span class="accent">TOUCH</span></h1>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div class="reveal-left">
+        <h2 class="contact-info-title">Let's build something <span>impossible</span></h2>
+        <p class="contact-info-text">
+          Whether you want to collaborate on a wild project, talk robots and AI, have a cybersecurity discussion, or just geek out about mechanics — my inbox is always open. The mad scientist lab welcomes visitors.
+        </p>
+
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/gangadhar-pranav-sanapala-10362239a/" target="_blank" class="contact-link-card" style="--link-color: #0a66c2;">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-info">
+              <div class="contact-link-label">LINKEDIN</div>
+              <div class="contact-link-value">gangadhar-pranav-sanapala</div>
+            </div>
+            <div class="contact-link-arrow">→</div>
+          </a>
+
+          <a href="mailto:rudra333hacker@gmail.com" class="contact-link-card" style="--link-color: var(--neon-pink);">
+            <div class="contact-link-icon">📧</div>
+            <div class="contact-link-info">
+              <div class="contact-link-label">EMAIL</div>
+              <div class="contact-link-value">rudra333hacker@gmail.com</div>
+            </div>
+            <div class="contact-link-arrow">→</div>
+          </a>
+        </div>
+
+        <div class="availability-bar">
+          <div class="avail-title">// CURRENT AVAILABILITY</div>
+          <div class="avail-items">
+            <div class="avail-item"><div class="avail-dot dot-green"></div>Open to project collaborations</div>
+            <div class="avail-item"><div class="avail-dot dot-green"></div>Available for freelance web work</div>
+            <div class="avail-item"><div class="avail-dot dot-yellow"></div>Selective internship opportunities</div>
+            <div class="avail-item"><div class="avail-dot dot-orange"></div>Currently pursuing B.Tech ECE</div>
+          </div>
+        </div>
+
+        <!-- Terminal-style card -->
+        <div class="neon-card" style="margin-top:1.5rem;font-family:var(--font-mono);font-size:0.78rem;line-height:1.8;">
+          <div class="corner-tl"></div><div class="corner-br"></div>
+          <span style="color:var(--neon-green);">$</span> <span style="color:var(--text-secondary);">whoami</span><br/>
+          <span style="color:var(--neon-cyan);">gangadhar_pranav_sanapala</span><br/><br/>
+          <span style="color:var(--neon-green);">$</span> <span style="color:var(--text-secondary);">cat interests.txt</span><br/>
+          <span style="color:var(--text-dim);">robotics | genai | cybersec | webdev | mechanics | vibe_coding</span><br/><br/>
+          <span style="color:var(--neon-green);">$</span> <span style="color:var(--text-secondary);">echo $RESPONSE_TIME</span><br/>
+          <span style="color:var(--neon-orange);">within 24 hours <span id="terminal-cursor" style="display:inline-block;width:8px;height:0.9em;background:var(--neon-orange);vertical-align:middle;animation:blink 1s step-end infinite"></span></span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="reveal-right">
+        <div class="neon-card" id="form-card">
+          <div class="corner-tl"></div><div class="corner-br"></div>
+          <div class="form-title">// SEND_MESSAGE.EXE</div>
+
+          <div id="contact-form">
+            <div class="form-group">
+              <label class="form-label">YOUR_NAME</label>
+              <input type="text" class="form-input" id="f-name" placeholder="Enter your name..." />
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">YOUR_EMAIL</label>
+              <input type="email" class="form-input" id="f-email" placeholder="your@email.com" />
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">SUBJECT_TAG</label>
+              <div class="form-subject-grid">
+                <div class="subject-chip" onclick="selectSubject(this)">COLLAB</div>
+                <div class="subject-chip" onclick="selectSubject(this)">FREELANCE</div>
+                <div class="subject-chip" onclick="selectSubject(this)">ROBOTICS</div>
+                <div class="subject-chip" onclick="selectSubject(this)">GEN AI</div>
+                <div class="subject-chip" onclick="selectSubject(this)">CYBERSEC</div>
+                <div class="subject-chip" onclick="selectSubject(this)">OTHER</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">MESSAGE</label>
+              <textarea class="form-textarea" id="f-msg" placeholder="Tell me about your project, idea, or just say hello..."></textarea>
+              <div class="form-line"></div>
+            </div>
+            <button class="btn-submit" onclick="handleSubmit()">
+              <span>TRANSMIT MESSAGE →</span>
+            </button>
+          </div>
+
+          <div class="form-success" id="form-success">
+            <div class="success-icon">🚀</div>
+            <div class="success-title">MESSAGE TRANSMITTED!</div>
+            <div class="success-sub">Signal received. Expect a response within 24 hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <a href="../index.html">GANGADHAR PRANAV SANAPALA</a> — Built with 🔥 and caffeine</p>
+  </footer>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  function selectSubject(el) {
+    document.querySelectorAll('.subject-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  function handleSubmit() {
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg   = document.getElementById('f-msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  }
+</script>
+</body>
+</html>

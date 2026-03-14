@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRANAV | Skills</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ── CIRCUIT PRELOADER ── */
+    .circuit-line { stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawLine 1.5s ease forwards; }
+    .circuit-line:nth-child(2) { animation-delay: 0.3s; }
+    .circuit-line:nth-child(3) { animation-delay: 0.6s; }
+    .circuit-line:nth-child(4) { animation-delay: 0.9s; }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    .chip-blink { animation: chipBlink 0.5s ease infinite alternate; }
+    @keyframes chipBlink { from{fill:#00f5ff;opacity:0.3} to{fill:#00f5ff;opacity:1} }
+
+    /* ── SKILL BARS ── */
+    .skills-section { margin-bottom: 4rem; }
+    .skills-section-title {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--neon-cyan);
+      border-left: 3px solid var(--neon-cyan);
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .skill-bar-wrap { margin-bottom: 1.2rem; }
+    .skill-bar-header {
+      display: flex; justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+    }
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--neon-green);
+    }
+    .skill-track {
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    .skill-fill::after {
+      content: '';
+      position: absolute; right: 0; top: -2px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: inherit;
+      filter: blur(4px);
+      box-shadow: 0 0 8px currentColor;
+    }
+    .fill-cyan  { background: linear-gradient(90deg, var(--neon-cyan), rgba(0,245,255,0.6)); }
+    .fill-pink  { background: linear-gradient(90deg, var(--neon-pink), rgba(255,0,128,0.6)); }
+    .fill-green { background: linear-gradient(90deg, var(--neon-green), rgba(0,255,65,0.6)); }
+    .fill-purple{ background: linear-gradient(90deg, var(--neon-purple), rgba(191,0,255,0.6)); }
+    .fill-orange{ background: linear-gradient(90deg, var(--neon-orange), rgba(255,102,0,0.6)); }
+
+    /* ── TECH GRID ── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .tech-pill {
+      background: var(--bg-card);
+      border: 1px solid rgba(0,245,255,0.12);
+      border-radius: 4px;
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+      cursor: default;
+      transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .tech-pill::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(0,245,255,0.08), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .tech-pill:hover::before { opacity: 1; }
+    .tech-pill:hover {
+      border-color: rgba(0,245,255,0.5);
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 16px rgba(0,245,255,0.1);
+    }
+    .tech-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .tech-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RADAR CHART ── */
+    .radar-wrap {
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 0;
+    }
+    .radar-svg { filter: drop-shadow(0 0 20px rgba(0,245,255,0.2)); }
+
+    /* ── MAIN LAYOUT ── */
+    .skills-main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    @media(max-width:768px){ .skills-main-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<!-- CIRCUIT PRELOADER -->
+<div id="preloader">
+  <svg class="preloader-svg" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- PCB base -->
+    <rect x="40" y="30" width="200" height="140" rx="6" fill="#060e1a" stroke="#00f5ff" stroke-width="1.5" opacity="0.8"/>
+    <!-- Circuit traces -->
+    <g stroke="#00f5ff" stroke-width="1.5" stroke-linecap="round">
+      <polyline class="circuit-line" points="60,80 90,80 90,60 140,60 140,80 180,80" />
+      <polyline class="circuit-line" points="60,110 80,110 80,130 160,130 160,110 220,110" />
+      <polyline class="circuit-line" points="140,80 140,110" />
+      <polyline class="circuit-line" points="100,60 100,50 180,50 180,60 180,130" />
+    </g>
+    <!-- Chips -->
+    <rect x="100" y="70" width="40" height="20" rx="2" fill="#0d2040" stroke="#00f5ff" stroke-width="1"/>
+    <text x="120" y="84" fill="#00f5ff" font-size="7" text-anchor="middle" font-family="monospace">CPU</text>
+    <rect class="chip-blink" x="160" y="95" width="30" height="15" rx="2" fill="#0d2040" stroke="#ff0080" stroke-width="1"/>
+    <text x="175" y="106" fill="#ff0080" font-size="6" text-anchor="middle" font-family="monospace">MCU</text>
+    <!-- Resistors -->
+    <rect x="60"  y="75" width="18" height="10" rx="2" fill="#1a3a20" stroke="#00ff41" stroke-width="1"/>
+    <rect x="60"  y="105" width="18" height="10" rx="2" fill="#1a3a20" stroke="#00ff41" stroke-width="1"/>
+    <!-- Capacitors -->
+    <ellipse cx="210" cy="80"  rx="7" ry="7" fill="#0d1f35" stroke="#bf00ff" stroke-width="1.5" class="chip-blink"/>
+    <ellipse cx="210" cy="130" rx="7" ry="7" fill="#0d1f35" stroke="#bf00ff" stroke-width="1.5"/>
+    <!-- Dots at junctions -->
+    <circle cx="90"  cy="80"  r="3" fill="#00f5ff"/>
+    <circle cx="140" cy="80"  r="3" fill="#00f5ff"/>
+    <circle cx="140" cy="110" r="3" fill="#00f5ff"/>
+    <circle cx="180" cy="130" r="3" fill="#ff0080"/>
+  </svg>
+  <div class="preloader-text">LOADING SKILL MATRIX</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="scanlines"></div>
+<canvas id="particleCanvas"></canvas>
+
+<nav>
+  <a href="../index.html" class="nav-logo" data-text="GPS.DEV">GPS.DEV</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+  <section style="padding-top:4rem;">
+    <div class="section-header">
+      <span class="section-tag">// SKILL_MATRIX.SYS</span>
+      <h1 class="section-title">MY <span class="accent">ARSENAL</span></h1>
+    </div>
+
+    <div class="skills-main-grid">
+      <!-- LEFT: Skill bars -->
+      <div>
+        <!-- Programming -->
+        <div class="skills-section reveal">
+          <div class="skills-section-title">PROGRAMMING LANGUAGES</div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Python</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill fill-cyan" data-width="85"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">C / C++</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill fill-pink" data-width="80"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Java</span><span class="skill-pct">70%</span></div><div class="skill-track"><div class="skill-fill fill-orange" data-width="70"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">HTML / CSS / JS</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill fill-cyan" data-width="88"></div></div></div>
+        </div>
+
+        <!-- Web Dev -->
+        <div class="skills-section reveal">
+          <div class="skills-section-title">WEB DEVELOPMENT</div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Frontend Dev</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill fill-cyan" data-width="85"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Backend Dev (Learning)</span><span class="skill-pct">50%</span></div><div class="skill-track"><div class="skill-fill fill-green" data-width="50"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Vibe Coding</span><span class="skill-pct">99%</span></div><div class="skill-track"><div class="skill-fill fill-pink" data-width="99"></div></div></div>
+        </div>
+
+        <!-- Domains -->
+        <div class="skills-section reveal">
+          <div class="skills-section-title">SPECIALIZED DOMAINS</div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Cybersecurity</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-fill fill-pink" data-width="72"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Gen AI / LLMs</span><span class="skill-pct">78%</span></div><div class="skill-track"><div class="skill-fill fill-purple" data-width="78"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Robotics / Embedded</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill fill-orange" data-width="75"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-header"><span class="skill-name">Mechanical Design</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill fill-cyan" data-width="80"></div></div></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Radar + Tech pills -->
+      <div>
+        <div class="neon-card reveal" style="text-align:center;margin-bottom:2rem;">
+          <div class="corner-tl"></div><div class="corner-br"></div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--neon-cyan);letter-spacing:0.2em;margin-bottom:1rem;">// SKILL RADAR</div>
+          <div class="radar-wrap">
+            <svg class="radar-svg" viewBox="0 0 260 260" width="260" height="260">
+              <!-- Grid -->
+              <polygon points="130,20 240,75 240,185 130,240 20,185 20,75" fill="none" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+              <polygon points="130,45 215,88 215,172 130,215 45,172 45,88" fill="none" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+              <polygon points="130,70 190,101 190,159 130,190 70,159 70,101" fill="none" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+              <polygon points="130,95 165,114 165,146 130,165 95,146 95,114" fill="none" stroke="rgba(0,245,255,0.1)" stroke-width="1"/>
+              <!-- Axes -->
+              <line x1="130" y1="130" x2="130" y2="20"  stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+              <line x1="130" y1="130" x2="240" y2="75"  stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+              <line x1="130" y1="130" x2="240" y2="185" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+              <line x1="130" y1="130" x2="130" y2="240" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+              <line x1="130" y1="130" x2="20"  y2="185" stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+              <line x1="130" y1="130" x2="20"  y2="75"  stroke="rgba(0,245,255,0.15)" stroke-width="1"/>
+              <!-- Data: WebDev 85%, Robotics 75%, GenAI 78%, CyberSec 72%, MechDes 80%, ECE 90% -->
+              <polygon id="radarData"
+                points="130,42 222,79 228,177 130,217 42,177 37,83"
+                fill="rgba(0,245,255,0.12)"
+                stroke="var(--neon-cyan)"
+                stroke-width="1.5"
+                opacity="0"
+                style="transition:opacity 0.5s ease 0.5s"
+              />
+              <!-- Labels -->
+              <text x="130" y="14"  fill="#00f5ff" font-size="9" text-anchor="middle" font-family="monospace">WEB DEV</text>
+              <text x="250" y="78"  fill="#ff0080" font-size="9" text-anchor="start"  font-family="monospace">ROBOTICS</text>
+              <text x="250" y="192" fill="#00ff41" font-size="9" text-anchor="start"  font-family="monospace">GEN AI</text>
+              <text x="130" y="254" fill="#bf00ff" font-size="9" text-anchor="middle" font-family="monospace">CYBER</text>
+              <text x="6"   y="192" fill="#ff6600" font-size="9" text-anchor="start"  font-family="monospace">MECH</text>
+              <text x="6"   y="78"  fill="#00f5ff" font-size="9" text-anchor="start"  font-family="monospace">ECE</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ECE Tools -->
+        <div class="skills-section reveal">
+          <div class="skills-section-title" style="border-color:var(--neon-orange);color:var(--neon-orange);">ENGINEERING TOOLS</div>
+          <div class="tech-grid">
+            <div class="tech-pill"><div class="tech-icon">📐</div><div class="tech-label">AutoCAD</div></div>
+            <div class="tech-pill"><div class="tech-icon">🔩</div><div class="tech-label">SolidWorks</div></div>
+            <div class="tech-pill"><div class="tech-icon">⚡</div><div class="tech-label">ANSYS</div></div>
+            <div class="tech-pill"><div class="tech-icon">📊</div><div class="tech-label">Simulink</div></div>
+            <div class="tech-pill"><div class="tech-icon">🔬</div><div class="tech-label">MATLAB</div></div>
+            <div class="tech-pill"><div class="tech-icon">🖨️</div><div class="tech-label">3D Design</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL TECH STACK -->
+    <div style="margin-top:4rem;" class="reveal">
+      <div class="section-header" style="margin-bottom:2rem;">
+        <span class="section-tag">// FULL TECH STACK</span>
+        <h2 class="section-title">TOOLS & <span class="accent">TECHNOLOGIES</span></h2>
+      </div>
+      <div class="tech-grid" style="grid-template-columns:repeat(auto-fill,minmax(90px,1fr));">
+        <div class="tech-pill"><div class="tech-icon">🌐</div><div class="tech-label">HTML5</div></div>
+        <div class="tech-pill"><div class="tech-icon">🎨</div><div class="tech-label">CSS3</div></div>
+        <div class="tech-pill"><div class="tech-icon">⚡</div><div class="tech-label">JavaScript</div></div>
+        <div class="tech-pill"><div class="tech-icon">🐍</div><div class="tech-label">Python</div></div>
+        <div class="tech-pill"><div class="tech-icon">☕</div><div class="tech-label">Java</div></div>
+        <div class="tech-pill"><div class="tech-icon">⚙️</div><div class="tech-label">C / C++</div></div>
+        <div class="tech-pill"><div class="tech-icon">🤖</div><div class="tech-label">Gen AI</div></div>
+        <div class="tech-pill"><div class="tech-icon">🔐</div><div class="tech-label">CyberSec</div></div>
+        <div class="tech-pill"><div class="tech-icon">🦾</div><div class="tech-label">Robotics</div></div>
+        <div class="tech-pill"><div class="tech-icon">📡</div><div class="tech-label">ECE</div></div>
+        <div class="tech-pill"><div class="tech-icon">🐙</div><div class="tech-label">Git</div></div>
+        <div class="tech-pill"><div class="tech-icon">🐧</div><div class="tech-label">Linux</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <a href="../index.html">GANGADHAR PRANAV SANAPALA</a> — Built with 🔥 and caffeine</p>
+  </footer>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  // Animate skill bars on scroll
+  const barIO = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        barIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.skills-section').forEach(s => barIO.observe(s));
+
+  // Radar reveal
+  const radarIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.getElementById('radarData').style.opacity = '1';
+        radarIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.neon-card').forEach(c => radarIO.observe(c));
+</script>
+</body>
+</html>

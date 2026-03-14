@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRANAV | About</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ── ROBOT PRELOADER ── */
+    .robot-head { animation: robotBob 0.6s ease infinite alternate; transform-origin: center bottom; }
+    @keyframes robotBob { from{transform:translateY(0)} to{transform:translateY(-6px)} }
+    .robot-eye { animation: eyeBlink 2s ease infinite; }
+    @keyframes eyeBlink { 0%,90%,100%{ry:4px} 95%{ry:0.5px} }
+    .robot-antenna { animation: antennaWave 1s ease infinite alternate; transform-origin: bottom center; }
+    @keyframes antennaWave { from{transform:rotate(-8deg)} to{transform:rotate(8deg)} }
+    .robot-arm-l { animation: armSwing 0.6s ease infinite alternate; transform-origin: top right; }
+    .robot-arm-r { animation: armSwing 0.6s ease infinite alternate reverse; transform-origin: top left; }
+    @keyframes armSwing { from{transform:rotate(-15deg)} to{transform:rotate(15deg)} }
+    .circuit-pulse { animation: cpulse 1s ease infinite alternate; }
+    @keyframes cpulse { from{opacity:0.2} to{opacity:1} }
+
+    /* ── ABOUT LAYOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    @media(max-width:768px){ .about-grid{grid-template-columns:1fr;} }
+
+    /* ── AVATAR BOX ── */
+    .avatar-box {
+      position: sticky; top: 100px;
+    }
+    .avatar-frame {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 320px;
+      margin: 0 auto;
+      border: 2px solid var(--border-glow);
+      border-radius: 4px;
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-frame::before {
+      content: '';
+      position: absolute; inset: -2px;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+      background-size: 300%;
+      animation: borderAnim 4s linear infinite;
+      z-index: -1; border-radius: 4px;
+    }
+    @keyframes borderAnim { 0%{background-position:0%} 100%{background-position:300%} }
+    .avatar-initials {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 40px rgba(0,245,255,0.5);
+      letter-spacing: 0.05em;
+      z-index: 1;
+    }
+    .avatar-ring {
+      position: absolute;
+      width: 80%; height: 80%;
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 50%;
+      animation: rotate360 8s linear infinite;
+    }
+    .avatar-ring-2 {
+      width: 90%; height: 90%;
+      animation-direction: reverse;
+      animation-duration: 12s;
+      border-color: rgba(255,0,128,0.15);
+    }
+    .avatar-dot {
+      position: absolute; width: 8px; height: 8px;
+      background: var(--neon-cyan); border-radius: 50%;
+      top: 0; left: 50%; transform: translateX(-50%);
+      box-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    .status-badge {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(0,255,65,0.3);
+      border-radius: 2px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--neon-green);
+      animation: statusPulse 2s ease infinite;
+    }
+    @keyframes statusPulse {
+      0%,100%{box-shadow:0 0 4px var(--neon-green)}
+      50%{box-shadow:0 0 16px var(--neon-green),0 0 32px rgba(0,255,65,0.3)}
+    }
+    .status-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--neon-green);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── BIO SECTION ── */
+    .bio-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .bio-title span { color: var(--neon-cyan); }
+    .bio-text {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .bio-text strong { color: var(--neon-cyan); }
+    .bio-highlight {
+      background: var(--bg-card);
+      border-left: 3px solid var(--neon-pink);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 4px 4px 0;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--neon-pink);
+      font-style: italic;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline { margin-top: 3rem; position: relative; }
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--neon-cyan);
+      margin-bottom: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 2.5rem; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink), transparent);
+    }
+    .timeline-item {
+      padding-left: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -5px; top: 6px;
+      width: 11px; height: 11px;
+      background: var(--bg-dark);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--neon-cyan);
+    }
+    .t-year {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--neon-green);
+      letter-spacing: 0.15em;
+    }
+    .t-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: #fff;
+      margin: 0.3rem 0 0.2rem;
+    }
+    .t-desc {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    /* ── PERSONALITY TRAITS ── */
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .trait-chip {
+      background: var(--bg-card);
+      border: 1px solid rgba(0,245,255,0.15);
+      border-radius: 4px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .trait-chip:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0,245,255,0.1);
+      transform: scale(1.04);
+    }
+    .trait-emoji { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+    .trait-name {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ROBOT PRELOADER -->
+<div id="preloader">
+  <svg class="preloader-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Antenna -->
+    <g class="robot-antenna">
+      <line x1="100" y1="30" x2="100" y2="55" stroke="#00f5ff" stroke-width="2"/>
+      <circle cx="100" cy="26" r="5" fill="#ff0080" stroke="#00f5ff" stroke-width="1.5"/>
+      <circle cx="100" cy="26" r="2" fill="#ff0080"/>
+    </g>
+    <!-- Head -->
+    <g class="robot-head">
+      <rect x="70" y="55" width="60" height="50" rx="8" fill="#0d1f35" stroke="#00f5ff" stroke-width="2"/>
+      <!-- Eyes -->
+      <ellipse class="robot-eye" cx="88" cy="76" rx="7" ry="4" fill="#00f5ff" opacity="0.9"/>
+      <ellipse class="robot-eye" cx="112" cy="76" rx="7" ry="4" fill="#00f5ff" opacity="0.9"/>
+      <circle cx="88" cy="76" r="2" fill="#fff"/>
+      <circle cx="112" cy="76" r="2" fill="#fff"/>
+      <!-- Mouth -->
+      <rect x="84" y="91" width="32" height="5" rx="2" fill="#00f5ff" opacity="0.5"/>
+      <rect x="88" y="91" width="5" height="5" rx="1" fill="#00f5ff" opacity="0.9"/>
+      <rect x="97" y="91" width="5" height="5" rx="1" fill="#00f5ff" opacity="0.9"/>
+      <rect x="106" y="91" width="5" height="5" rx="1" fill="#00f5ff" opacity="0.9"/>
+    </g>
+    <!-- Body -->
+    <rect x="65" y="108" width="70" height="55" rx="5" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+    <!-- Circuit lines on body -->
+    <g class="circuit-pulse">
+      <line x1="80" y1="120" x2="120" y2="120" stroke="#00f5ff" stroke-width="1" opacity="0.5"/>
+      <line x1="80" y1="128" x2="100" y2="128" stroke="#00f5ff" stroke-width="1" opacity="0.5"/>
+      <line x1="105" y1="128" x2="120" y2="128" stroke="#ff0080" stroke-width="1" opacity="0.5"/>
+      <circle cx="100" cy="140" r="8" fill="none" stroke="#00f5ff" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="100" cy="140" r="3" fill="#00f5ff" opacity="0.8"/>
+    </g>
+    <!-- Arms -->
+    <g class="robot-arm-l">
+      <rect x="38" y="110" width="24" height="12" rx="6" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+    </g>
+    <g class="robot-arm-r">
+      <rect x="138" y="110" width="24" height="12" rx="6" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+    </g>
+    <!-- Legs -->
+    <rect x="78"  y="163" width="18" height="25" rx="4" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+    <rect x="104" y="163" width="18" height="25" rx="4" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+    <!-- Feet -->
+    <rect x="74"  y="185" width="26" height="10" rx="4" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+    <rect x="100" y="185" width="26" height="10" rx="4" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+  </svg>
+  <div class="preloader-text">LOADING PROFILE DATA</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="scanlines"></div>
+<canvas id="particleCanvas"></canvas>
+
+<nav>
+  <a href="../index.html" class="nav-logo" data-text="GPS.DEV">GPS.DEV</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+  <section style="padding-top: 4rem;">
+    <div class="section-header">
+      <span class="section-tag">// SYSTEM_PROFILE.EXE</span>
+      <h1 class="section-title">ABOUT <span class="accent">ME</span></h1>
+    </div>
+
+    <div class="about-grid">
+      <!-- LEFT: Avatar + Status -->
+      <div class="avatar-box reveal-left">
+        <div class="avatar-frame">
+          <div class="avatar-ring"></div>
+          <div class="avatar-ring avatar-ring-2"><div class="avatar-dot"></div></div>
+          <div class="avatar-initials">GPS</div>
+        </div>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          <div class="status-text">AVAILABLE FOR COLLABS</div>
+        </div>
+        <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.6rem;">
+          <div class="neon-card" style="padding:1rem 1.2rem;">
+            <div class="corner-tl"></div><div class="corner-br"></div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);">CURRENT STATUS</div>
+            <div style="font-family:var(--font-body);font-size:0.95rem;color:var(--text-primary);margin-top:0.3rem;">B.Tech ECE Student</div>
+          </div>
+          <div class="neon-card" style="padding:1rem 1.2rem;">
+            <div class="corner-tl"></div><div class="corner-br"></div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);">LOCATION</div>
+            <div style="font-family:var(--font-body);font-size:0.95rem;color:var(--text-primary);margin-top:0.3rem;">India 🇮🇳</div>
+          </div>
+          <div class="neon-card" style="padding:1rem 1.2rem;">
+            <div class="corner-tl"></div><div class="corner-br"></div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);">SPECIALIZATION</div>
+            <div style="font-family:var(--font-body);font-size:0.95rem;color:var(--neon-cyan);margin-top:0.3rem;">Electronics & Communication</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Bio -->
+      <div class="reveal-right">
+        <h2 class="bio-title">Hey, I'm <span>Pranav</span> —<br/>the Mad Scientist 🧪</h2>
+
+        <p class="bio-text">
+          I'm a <strong>B.Tech ECE student</strong> who refuses to stay in one lane. While most pick a domain and dig in, I decided to blow up the map entirely — spanning <strong>web development</strong>, <strong>robotics</strong>, <strong>generative AI</strong>, <strong>cybersecurity</strong>, and <strong>mechanical design</strong> all at once.
+        </p>
+
+        <div class="bio-highlight">
+          "I'm not just a developer — I'm an innovator who builds things that shouldn't exist yet."
+        </div>
+
+        <p class="bio-text">
+          My ECE background gives me a rare edge: I understand circuits as deeply as I understand code. Whether I'm designing a robot in <strong>AutoCAD</strong>, simulating systems in <strong>ANSYS or Simulink</strong>, or deploying a full-stack web app at 2AM — I thrive in the chaos of creation.
+        </p>
+
+        <p class="bio-text">
+          I call it <strong>vibe coding</strong> — where raw energy meets technical skill to produce something that looks impossible. I've built a <strong>Spotify clone</strong>, a full <strong>IT solutions website</strong>, and a <strong>school web portal</strong>. Every project taught me something new, and every failure made me more dangerous.
+        </p>
+
+        <p class="bio-text">
+          I'm deeply passionate about <strong>mechanics and machines</strong> — love taking things apart, understanding them, and building them better. That's not just a hobby, it's a philosophy.
+        </p>
+
+        <!-- Traits -->
+        <div style="margin-top:2.5rem;">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--neon-cyan);letter-spacing:0.2em;margin-bottom:1rem;">// PERSONALITY.JSON</div>
+          <div class="traits-grid">
+            <div class="trait-chip reveal"><span class="trait-emoji">🔥</span><div class="trait-name">PASSIONATE</div></div>
+            <div class="trait-chip reveal"><span class="trait-emoji">🧠</span><div class="trait-name">MULTI-DOMAIN</div></div>
+            <div class="trait-chip reveal"><span class="trait-emoji">⚡</span><div class="trait-name">FAST LEARNER</div></div>
+            <div class="trait-chip reveal"><span class="trait-emoji">🛠️</span><div class="trait-name">BUILDER</div></div>
+            <div class="trait-chip reveal"><span class="trait-emoji">🎯</span><div class="trait-name">INNOVATOR</div></div>
+            <div class="trait-chip reveal"><span class="trait-emoji">😤</span><div class="trait-name">RELENTLESS</div></div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline reveal">
+          <div class="timeline-title">// MY JOURNEY</div>
+          <div class="timeline-item">
+            <div class="t-year">2022</div>
+            <div class="t-title">Started B.Tech ECE</div>
+            <div class="t-desc">Jumped into electronics, discovered passion for coding & systems</div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-year">2023</div>
+            <div class="t-title">First Web Projects</div>
+            <div class="t-desc">Built school website & IT solutions page — fell in love with frontend</div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-year">2024</div>
+            <div class="t-title">Expanded Into AI & Security</div>
+            <div class="t-desc">Deep dived into Gen AI, cybersecurity, robotics, and mechanical design</div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-year">2025</div>
+            <div class="t-title">Going Full Mad Scientist</div>
+            <div class="t-desc">Building bigger, breaking harder, innovating faster — the lab is always open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <a href="../index.html">GANGADHAR PRANAV SANAPALA</a> — Built with 🔥 and caffeine</p>
+  </footer>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

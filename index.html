@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GANGADHAR | Mad Scientist Dev</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── SPORTS CAR SVG PRELOADER ── */
+    .car-body { animation: carDrive 2s ease-in-out infinite alternate; }
+    @keyframes carDrive {
+      from { transform: translateX(-8px); }
+      to   { transform: translateX(8px); }
+    }
+    .wheel { animation: spin 0.4s linear infinite; transform-origin: center; }
+    .exhaust { animation: exhaust 0.3s ease infinite alternate; }
+    @keyframes exhaust { from{opacity:0.2;} to{opacity:0.9;} }
+    .road-line { animation: roadMove 0.5s linear infinite; }
+    @keyframes roadMove { from{transform:translateX(0)} to{transform:translateX(-60px)} }
+    .speed-line { animation: speedLines 0.3s linear infinite; }
+    @keyframes speedLines { from{transform:translateX(0);opacity:0.8} to{transform:translateX(-40px);opacity:0} }
+
+    /* ── HERO GRID BG ── */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* ── FLOATING DOMAIN TAGS ── */
+    .domain-tags {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: center; margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 2s ease forwards;
+    }
+    .domain-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      letter-spacing: 0.1em;
+      border: 1px solid;
+      position: relative; overflow: hidden;
+      animation: tagFloat 3s ease-in-out infinite;
+    }
+    .domain-tag:nth-child(1) { border-color: var(--neon-cyan); color: var(--neon-cyan); animation-delay: 0s; }
+    .domain-tag:nth-child(2) { border-color: var(--neon-pink); color: var(--neon-pink); animation-delay: 0.4s; }
+    .domain-tag:nth-child(3) { border-color: var(--neon-green); color: var(--neon-green); animation-delay: 0.8s; }
+    .domain-tag:nth-child(4) { border-color: var(--neon-orange); color: var(--neon-orange); animation-delay: 1.2s; }
+    .domain-tag:nth-child(5) { border-color: var(--neon-purple); color: var(--neon-purple); animation-delay: 1.6s; }
+    .domain-tag:nth-child(6) { border-color: var(--neon-cyan); color: var(--neon-cyan); animation-delay: 2s; }
+    @keyframes tagFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: flex; flex-wrap: wrap; gap: 1px;
+      margin-top: 5rem;
+      border: 1px solid var(--border-glow);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stat-item {
+      flex: 1; min-width: 160px;
+      padding: 1.5rem;
+      text-align: center;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-glow);
+      transition: background 0.3s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(0,245,255,0.05); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      display: block;
+      text-shadow: 0 0 20px rgba(0,245,255,0.4);
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+      margin-top: 0.3rem;
+    }
+
+    /* ── FIELD CARDS ── */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 4rem;
+    }
+    .field-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0,245,255,0.1);
+      border-radius: 4px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative; overflow: hidden;
+    }
+    .field-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--card-color);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .field-card:hover::after { transform: scaleX(1); }
+    .field-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(0,245,255,0.08);
+    }
+    .field-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 8px var(--card-color));
+      animation: iconPulse 2s ease infinite alternate;
+    }
+    @keyframes iconPulse { from{filter:drop-shadow(0 0 4px var(--card-color))} to{filter:drop-shadow(0 0 16px var(--card-color))} }
+    .field-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .field-desc {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <svg class="preloader-svg" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Road -->
+    <rect x="0" y="140" width="280" height="12" fill="#0a1520" rx="2"/>
+    <!-- Road lines -->
+    <g class="road-line">
+      <rect x="20"  y="144" width="30" height="3" fill="#00f5ff" rx="1" opacity="0.4"/>
+      <rect x="80"  y="144" width="30" height="3" fill="#00f5ff" rx="1" opacity="0.4"/>
+      <rect x="140" y="144" width="30" height="3" fill="#00f5ff" rx="1" opacity="0.4"/>
+      <rect x="200" y="144" width="30" height="3" fill="#00f5ff" rx="1" opacity="0.4"/>
+    </g>
+    <!-- Speed lines -->
+    <g class="speed-line">
+      <line x1="30" y1="110" x2="80"  y2="110" stroke="#00f5ff" stroke-width="1.5" opacity="0.5"/>
+      <line x1="20" y1="118" x2="60"  y2="118" stroke="#00f5ff" stroke-width="1" opacity="0.4"/>
+      <line x1="10" y1="104" x2="50"  y2="104" stroke="#ff0080" stroke-width="1" opacity="0.3"/>
+    </g>
+    <!-- CAR BODY GROUP -->
+    <g class="car-body">
+      <!-- Exhaust smoke -->
+      <g class="exhaust">
+        <circle cx="98"  cy="128" r="5" fill="#00f5ff" opacity="0.2"/>
+        <circle cx="88"  cy="122" r="4" fill="#00f5ff" opacity="0.15"/>
+        <circle cx="78"  cy="116" r="3" fill="#00f5ff" opacity="0.1"/>
+      </g>
+      <!-- Body -->
+      <path d="M100 138 L105 105 L120 88 L165 82 L195 88 L210 105 L215 138 Z" fill="#0d1f35" stroke="#00f5ff" stroke-width="1.5"/>
+      <!-- Roof -->
+      <path d="M125 105 L135 88 L165 83 L185 88 L195 105 Z" fill="#071528" stroke="#00f5ff" stroke-width="1"/>
+      <!-- Windshield -->
+      <path d="M138 104 L143 90 L163 85 L178 90 L183 104 Z" fill="#00f5ff" opacity="0.18"/>
+      <!-- Neon underglow -->
+      <ellipse cx="157" cy="140" rx="55" ry="6" fill="#00f5ff" opacity="0.12"/>
+      <!-- Headlight -->
+      <ellipse cx="210" cy="116" rx="5" ry="3" fill="#fff" opacity="0.9"/>
+      <line x1="214" y1="116" x2="240" y2="112" stroke="#fff" stroke-width="2" opacity="0.5"/>
+      <line x1="214" y1="118" x2="242" y2="116" stroke="#fff" stroke-width="1.5" opacity="0.3"/>
+      <!-- Taillight -->
+      <ellipse cx="103" cy="118" rx="4" ry="2.5" fill="#ff0040" opacity="0.9"/>
+      <!-- Door line -->
+      <line x1="155" y1="88" x2="153" y2="136" stroke="#00f5ff" stroke-width="0.8" opacity="0.4"/>
+      <!-- Front wheel -->
+      <circle cx="193" cy="140" r="14" fill="#060e1a" stroke="#00f5ff" stroke-width="1.5"/>
+      <circle cx="193" cy="140" r="8"  fill="#0d1f35" stroke="#00f5ff" stroke-width="1"/>
+      <g class="wheel" style="transform-origin:193px 140px">
+        <line x1="193" y1="132" x2="193" y2="148" stroke="#00f5ff" stroke-width="1.2" opacity="0.7"/>
+        <line x1="185" y1="140" x2="201" y2="140" stroke="#00f5ff" stroke-width="1.2" opacity="0.7"/>
+        <line x1="187" y1="134" x2="199" y2="146" stroke="#00f5ff" stroke-width="1" opacity="0.5"/>
+        <line x1="199" y1="134" x2="187" y2="146" stroke="#00f5ff" stroke-width="1" opacity="0.5"/>
+      </g>
+      <!-- Rear wheel -->
+      <circle cx="118" cy="140" r="14" fill="#060e1a" stroke="#00f5ff" stroke-width="1.5"/>
+      <circle cx="118" cy="140" r="8"  fill="#0d1f35" stroke="#00f5ff" stroke-width="1"/>
+      <g class="wheel" style="transform-origin:118px 140px">
+        <line x1="118" y1="132" x2="118" y2="148" stroke="#00f5ff" stroke-width="1.2" opacity="0.7"/>
+        <line x1="110" y1="140" x2="126" y2="140" stroke="#00f5ff" stroke-width="1.2" opacity="0.7"/>
+        <line x1="112" y1="134" x2="124" y2="146" stroke="#00f5ff" stroke-width="1" opacity="0.5"/>
+        <line x1="124" y1="134" x2="112" y2="146" stroke="#00f5ff" stroke-width="1" opacity="0.5"/>
+      </g>
+    </g>
+  </svg>
+  <div class="preloader-text">INITIALIZING SYSTEM</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="scanlines"></div>
+<canvas id="particleCanvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo" data-text="GPS.DEV">GPS.DEV</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="pages/about.html">About</a></li>
+    <li><a href="pages/skills.html">Skills</a></li>
+    <li><a href="pages/projects.html">Projects</a></li>
+    <li><a href="pages/contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<div class="page-wrapper">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content" style="position:relative;z-index:1;">
+      <div class="hero-eyebrow">// GANGADHAR PRANAV SANAPALA</div>
+
+      <h1 class="hero-name">
+        THE <span class="glitch" data-text="MAD">MAD</span><br/>
+        SCIENTIST<br/>
+        <span style="color:var(--neon-pink);font-size:0.6em;letter-spacing:0.15em;">OF CODE &amp; MACHINES</span>
+      </h1>
+
+      <p class="hero-tagline">
+        I don't just write code — I architect realities.<br/>
+        <span style="color:var(--neon-green);font-family:var(--font-mono);font-size:0.85em;">Where silicon meets imagination.</span>
+      </p>
+
+      <div class="typewriter-wrap">
+        &gt; <span id="typewriter"></span><span class="cursor-blink"></span>
+      </div>
+
+      <div class="domain-tags">
+        <span class="domain-tag">⚡ Full-Stack Dev</span>
+        <span class="domain-tag">🤖 Robotics</span>
+        <span class="domain-tag">🧠 Gen AI</span>
+        <span class="domain-tag">🔐 CyberSec</span>
+        <span class="domain-tag">🔧 Mech Design</span>
+        <span class="domain-tag">🎮 Vibe Coder</span>
+      </div>
+
+      <div class="hero-cta">
+        <a href="pages/projects.html" class="btn-primary">VIEW PROJECTS</a>
+        <a href="pages/contact.html" class="btn-secondary">GET IN TOUCH</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="padding-top:0;">
+    <div class="stats-row reveal">
+      <div class="stat-item"><span class="stat-num" data-count="3">0</span><div class="stat-label">PROJECTS BUILT</div></div>
+      <div class="stat-item"><span class="stat-num" data-count="6">0</span><div class="stat-label">DOMAINS MASTERED</div></div>
+      <div class="stat-item"><span class="stat-num" data-count="8">0</span><div class="stat-label">LANGUAGES / TOOLS</div></div>
+      <div class="stat-item"><span class="stat-num" data-count="1">0</span><div class="stat-num" style="font-size:1rem;color:var(--neon-green)">∞</div><div class="stat-label">CURIOSITY LEVEL</div></div>
+    </div>
+  </section>
+
+  <!-- FIELDS -->
+  <section>
+    <div class="section-header">
+      <span class="section-tag">// WHAT I DO</span>
+      <h2 class="section-title">MY <span class="accent">DOMAINS</span></h2>
+    </div>
+    <div class="fields-grid">
+      <div class="field-card reveal" style="--card-color: var(--neon-cyan);">
+        <div class="field-icon">💻</div>
+        <div class="field-title">WEB DEV</div>
+        <div class="field-desc">Building fast, immersive full-stack web experiences from pixel-perfect frontends to robust backends.</div>
+      </div>
+      <div class="field-card reveal" style="--card-color: var(--neon-orange);">
+        <div class="field-icon">🤖</div>
+        <div class="field-title">ROBOTICS</div>
+        <div class="field-desc">Designing and building autonomous systems — where code meets the physical world.</div>
+      </div>
+      <div class="field-card reveal" style="--card-color: var(--neon-purple);">
+        <div class="field-icon">🧠</div>
+        <div class="field-title">GEN AI</div>
+        <div class="field-desc">Engineering intelligent systems and prompting the future with generative AI and LLMs.</div>
+      </div>
+      <div class="field-card reveal" style="--card-color: var(--neon-pink);">
+        <div class="field-icon">🔐</div>
+        <div class="field-title">CYBERSECURITY</div>
+        <div class="field-desc">Ethical hacking mindset — understanding systems to secure and protect them.</div>
+      </div>
+      <div class="field-card reveal" style="--card-color: var(--neon-green);">
+        <div class="field-icon">⚙️</div>
+        <div class="field-title">MECH DESIGN</div>
+        <div class="field-desc">AutoCAD, SolidWorks, ANSYS, Simulink — designing and simulating the machines of tomorrow.</div>
+      </div>
+      <div class="field-card reveal" style="--card-color: var(--neon-orange);">
+        <div class="field-icon">⚡</div>
+        <div class="field-title">VIBE CODING</div>
+        <div class="field-desc">Turning raw energy and intuition into functional, aesthetic, and jaw-dropping creations.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <a href="#">GANGADHAR PRANAV SANAPALA</a> — Built with 🔥 and caffeine</p>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Typewriter words
+  initTypewriter('typewriter', [
+    'Building the future, one commit at a time...',
+    'ECE student. Mad scientist. Creator.',
+    'Robots. AI. Code. Repeat.',
+    'Breaking things to understand them better.',
+    'Full-stack developer & vibe architect.',
+  ], 75);
+
+  // Animated counter
+  function animateCount(el, target) {
+    let count = 0;
+    const step = Math.ceil(target / 30);
+    const interval = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = count;
+      if (count >= target) clearInterval(interval);
+    }, 40);
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          animateCount(el, parseInt(el.dataset.count));
+        });
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.stats-row').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
